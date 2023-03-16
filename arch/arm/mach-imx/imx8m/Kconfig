@@ -431,6 +431,16 @@ config TARGET_IMX8MP_NAVQP
 	select ARCH_MISC_INIT
 	imply OF_UPSTREAM
 
+config TARGET_BAADER_MAIN
+	bool "imx8mp LPDDR4 BAADER Main board"
+	select BINMAN
+	select IMX8MP
+	select SUPPORT_SPL
+	select IMX8M_LPDDR4
+	select FSL_CAAM
+	select ARCH_MISC_INIT
+	select SPL_CRYPTO if SPL
+
 config TARGET_IMX8MP_VENICE
 	bool "Support Gateworks Venice iMX8M Plus module"
 	select IMX8MP
@@ -581,6 +591,7 @@ config TARGET_LIBREM5
 endchoice
 
 source "board/advantech/imx8mp_rsb3720a1/Kconfig"
+source "board/baader/baader_main/Kconfig"
 source "board/beacon/imx8mm/Kconfig"
 source "board/beacon/imx8mn/Kconfig"
 source "board/beacon/imx8mp/Kconfig"
