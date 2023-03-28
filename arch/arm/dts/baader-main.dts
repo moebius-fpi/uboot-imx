@@ -21,9 +21,27 @@
 		pinctrl-0 = <&pinctrl_gpio_led>;
 
 		status {
-			label = "yellow:status";
-			gpios = <&gpio3 16 GPIO_ACTIVE_HIGH>;
-			default-state = "on";
+			label = "system status";
+			gpios = <&gpio3 9 GPIO_ACTIVE_HIGH>;
+			default-state = "off";
+		};
+
+		led-d0 {
+			label = "led D0";
+			gpios = <&gpio1 7 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+
+		led-d1 {
+			label = "led D1";
+			gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+			default-state = "off";
+		};
+
+		led-d2 {
+			label = "led D2";
+			gpios = <&gpio1 9 GPIO_ACTIVE_LOW>;
+			default-state = "off";
 		};
 	};
 
@@ -157,7 +175,10 @@
 &iomuxc {
 	pinctrl_gpio_led: gpioledgrp {
 		fsl,pins = <
-			MX8MP_IOMUXC_NAND_READY_B__GPIO3_IO16	0x140
+			MX8MP_IOMUXC_GPIO1_IO07__GPIO1_IO07 0x140
+			MX8MP_IOMUXC_GPIO1_IO08__GPIO1_IO08 0x140
+			MX8MP_IOMUXC_GPIO1_IO09__GPIO1_IO09 0x140
+			MX8MP_IOMUXC_NAND_DATA03__GPIO3_IO09 0x140
 		>;
 	};
 
