@@ -75,3 +75,9 @@
 	u-boot,dm-spl;
 };
 
+&eqos {
+	/delete-property/ assigned-clocks;
+	/delete-property/ assigned-clock-parents;
+	/delete-property/ assigned-clock-rates;
+};
+

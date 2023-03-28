@@ -18,6 +18,10 @@
 	"initrd_high=0xffffffffffffffff\0" \
 	"do_fastboot=fastboot -l ${loadaddr} usb 0\0" \
 	"do_bootstrap=bootm $loadaddr\0" \
+	"eth1addr=12:34:56:78:90:ab\0" \
+	"do_tftpboot=tftpboot $loadaddr baader-main/kernel-bootstrap.itb\0" \
+	"ipaddr=10.42.0.99\0" \
+	"serverip=10.42.0.1\0" \
 
 #define CONFIG_SYS_UBOOT_BASE	(QSPI0_AMBA_BASE + CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR * 512)
 
