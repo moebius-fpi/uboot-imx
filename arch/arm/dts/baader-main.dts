@@ -45,6 +45,13 @@
 		};
 	};
 
+	emmc_pwrseq: emmc-pwrseq {
+		compatible = "mmc-pwrseq-emmc";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_emmc_pwrseq>;
+		reset-gpios = <&gpio3 16 GPIO_ACTIVE_LOW>;
+	};
+
 	memory@40000000 {
 		device_type = "memory";
 		reg = <0x0 0x40000000 0 0xc0000000>,
@@ -103,7 +110,7 @@
 				nxp,dvs-standby-voltage = <850000>;
 			};
 
-			BUCK4 {
+			vcc_3v3: BUCK4 {
 				regulator-name = "BUCK4";
 				regulator-min-microvolt = <3000000>;
 				regulator-max-microvolt = <3600000>;
@@ -111,7 +118,7 @@
 				regulator-always-on;
 			};
 
-			BUCK5 {
+			vcc_1v8: BUCK5 {
 				regulator-name = "BUCK5";
 				regulator-min-microvolt = <1650000>;
 				regulator-max-microvolt = <1950000>;
@@ -154,6 +161,23 @@
 	};
 };
 
+&usdhc3 {
+	assigned-clocks = <&clk IMX8MP_CLK_USDHC3>;
+	assigned-clock-rates = <400000000>;
+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
+	pinctrl-0 = <&pinctrl_usdhc3>;
+	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
+	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
+	vqmmc-supply = <&vcc_1v8>;
+	vmmc-supply = <&vcc_3v3>;
+	mmc-pwrseq = <&emmc_pwrseq>;
+	bus-width = <8>;
+	non-removable;
+	no-sd;
+	no-sdio;
+	status = "okay";
+};
+
 &snvs_pwrkey {
 	status = "okay";
 };
@@ -173,6 +197,60 @@
 };
 
 &iomuxc {
+	pinctrl_usdhc3: usdhc3grp {
+		fsl,pins = <
+			MX8MP_IOMUXC_NAND_WE_B__USDHC3_CLK  0x190
+			MX8MP_IOMUXC_NAND_WP_B__USDHC3_CMD  0x1d0
+			MX8MP_IOMUXC_NAND_DATA04__USDHC3_DATA0  0x1d0
+			MX8MP_IOMUXC_NAND_DATA05__USDHC3_DATA1  0x1d0
+			MX8MP_IOMUXC_NAND_DATA06__USDHC3_DATA2  0x1d0
+			MX8MP_IOMUXC_NAND_DATA07__USDHC3_DATA3  0x1d0
+			MX8MP_IOMUXC_NAND_RE_B__USDHC3_DATA4	0x1d0
+			MX8MP_IOMUXC_NAND_CE2_B__USDHC3_DATA5   0x1d0
+			MX8MP_IOMUXC_NAND_CE3_B__USDHC3_DATA6   0x1d0
+			MX8MP_IOMUXC_NAND_CLE__USDHC3_DATA7 0x1d0
+			MX8MP_IOMUXC_NAND_CE1_B__USDHC3_STROBE  0x190
+		>;
+	};
+
+	pinctrl_usdhc3_100mhz: usdhc3-100mhzgrp {
+		fsl,pins = <
+			MX8MP_IOMUXC_NAND_WE_B__USDHC3_CLK  0x194
+			MX8MP_IOMUXC_NAND_WP_B__USDHC3_CMD  0x1d4
+			MX8MP_IOMUXC_NAND_DATA04__USDHC3_DATA0  0x1d4
+			MX8MP_IOMUXC_NAND_DATA05__USDHC3_DATA1  0x1d4
+			MX8MP_IOMUXC_NAND_DATA06__USDHC3_DATA2  0x1d4
+			MX8MP_IOMUXC_NAND_DATA07__USDHC3_DATA3  0x1d4
+			MX8MP_IOMUXC_NAND_RE_B__USDHC3_DATA4	0x1d4
+			MX8MP_IOMUXC_NAND_CE2_B__USDHC3_DATA5   0x1d4
+			MX8MP_IOMUXC_NAND_CE3_B__USDHC3_DATA6   0x1d4
+			MX8MP_IOMUXC_NAND_CLE__USDHC3_DATA7 0x1d4
+			MX8MP_IOMUXC_NAND_CE1_B__USDHC3_STROBE  0x194
+		>;
+	};
+
+	pinctrl_usdhc3_200mhz: usdhc3-200mhzgrp {
+		fsl,pins = <
+			MX8MP_IOMUXC_NAND_WE_B__USDHC3_CLK  0x196
+			MX8MP_IOMUXC_NAND_WP_B__USDHC3_CMD  0x1d6
+			MX8MP_IOMUXC_NAND_DATA04__USDHC3_DATA0  0x1d6
+			MX8MP_IOMUXC_NAND_DATA05__USDHC3_DATA1  0x1d6
+			MX8MP_IOMUXC_NAND_DATA06__USDHC3_DATA2  0x1d6
+			MX8MP_IOMUXC_NAND_DATA07__USDHC3_DATA3  0x1d6
+			MX8MP_IOMUXC_NAND_RE_B__USDHC3_DATA4	0x1d6
+			MX8MP_IOMUXC_NAND_CE2_B__USDHC3_DATA5   0x1d6
+			MX8MP_IOMUXC_NAND_CE3_B__USDHC3_DATA6   0x1d6
+			MX8MP_IOMUXC_NAND_CLE__USDHC3_DATA7 0x1d6
+			MX8MP_IOMUXC_NAND_CE1_B__USDHC3_STROBE  0x196
+		>;
+	};
+
+	pinctrl_emmc_pwrseq: emmcpwrseqgrp {
+		fsl,pins = <
+			MX8MP_IOMUXC_NAND_READY_B__GPIO3_IO16 0x140
+		>;
+	};
+
 	pinctrl_gpio_led: gpioledgrp {
 		fsl,pins = <
 			MX8MP_IOMUXC_GPIO1_IO07__GPIO1_IO07 0x140
