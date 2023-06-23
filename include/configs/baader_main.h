@@ -10,12 +10,19 @@
 #include <linux/stringify.h>
 #include <asm/arch/imx-regs.h>
 
+/* Initial environment variables */
+#define CONFIG_EXTRA_ENV_SETTINGS		\
+	"bootargs=console=ttymxc1,115200n8 loglevel=8 rw rootwait\0" \
+	"loadaddr=0x60000000\0" \
+	"fdt_high=0xffffffffffffffff\0"		\
+	"initrd_high=0xffffffffffffffff\0" \
+	"do_fastboot=fastboot -l ${loadaddr} usb 0\0" \
+	"do_bootstrap=bootm $loadaddr\0" \
+
 #define CONFIG_SYS_UBOOT_BASE	(QSPI0_AMBA_BASE + CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR * 512)
 
 #ifdef CONFIG_SPL_BUILD
 /*#define CONFIG_ENABLE_DDR_TRAINING_DEBUG*/
-
-
 #define CONFIG_POWER_PCA9450
 
 #endif
