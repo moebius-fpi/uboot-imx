@@ -81,3 +81,28 @@
 	/delete-property/ assigned-clock-rates;
 };
 
+&binman {
+	itb {
+		fit {
+			images {
+				script {
+					description = "Boot Script";
+					type = "script";
+					arch = "arm64";
+					compression = "none";
+					load = <0x70000000>;
+
+					script_blob: script-blob {
+						filename = "bootscript.itb";
+						type = "blob-ext";
+					};
+				};
+			};
+			configurations {
+				@config-SEQ {
+					loadables = "atf", "script";
+				};
+			};
+		};
+	};
+};
