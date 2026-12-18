@@ -433,7 +433,6 @@ config TARGET_IMX8MP_NAVQP
 
 config TARGET_BAADER_MAIN
 	bool "imx8mp LPDDR4 BAADER Main board"
-	select BINMAN
 	select IMX8MP
 	select SUPPORT_SPL
 	select IMX8M_LPDDR4
