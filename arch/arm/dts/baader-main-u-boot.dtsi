@@ -9,7 +9,7 @@
 	wdt-reboot {
 		compatible = "wdt-reboot";
 		wdt = <&wdog1>;
-		u-boot,dm-spl;
+		bootph-pre-ram;
 	};
 	firmware {
 		optee {
@@ -20,59 +20,59 @@
 };
 
 &pinctrl_uart2 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &pinctrl_wdog {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &gpio1 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &gpio2 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &gpio3 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &gpio4 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &gpio5 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &uart2 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &crypto {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &sec_jr0 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &sec_jr1 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &sec_jr2 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &i2c1 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &wdog1 {
-	u-boot,dm-spl;
+	bootph-pre-ram;
 };
 
 &eqos {
@@ -81,28 +81,27 @@
 	/delete-property/ assigned-clock-rates;
 };
 
-&binman {
-	itb {
-		fit {
-			images {
-				script {
-					description = "Boot Script";
-					type = "script";
-					arch = "arm64";
-					compression = "none";
-					load = <0x70000000>;
+&binman_imx_fit {
+	images {
+		script {
+			description = "Boot Script";
+			type = "script";
+			arch = "arm64";
+			compression = "none";
+			load = <0x70000000>;
 
-					script_blob: script-blob {
-						filename = "bootscript.itb";
-						type = "blob-ext";
-					};
-				};
+			script_blob: script-blob {
+				filename = "bootscript.itb";
+				type = "blob-ext";
+				/* not required for UUU/RAM boot; flash.bin is built without it */
+				optional;
 			};
-			configurations {
-				@config-SEQ {
-					loadables = "atf", "script";
-				};
-			};
+		};
+	};
+
+	configurations {
+		@config-SEQ {
+			loadables = "atf", "script";
 		};
 	};
 };

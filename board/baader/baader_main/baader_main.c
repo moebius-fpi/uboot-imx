@@ -3,7 +3,6 @@
  * Copyright 2019 NXP
  */
 
-#include <common.h>
 #include <env.h>
 #include <errno.h>
 #include <init.h>
@@ -17,29 +16,23 @@
 #include <asm/arch/clock.h>
 #include <asm/arch/sys_proto.h>
 #include <asm/mach-imx/gpio.h>
-#include <asm/arch/sys_proto.h>
+#include <mmc.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
-static int setup_eqos(void)
-{
-	struct iomuxc_gpr_base_regs *gpr =
-		(struct iomuxc_gpr_base_regs *)IOMUXC_GPR_BASE_ADDR;
-
-	/* set INTF as RGMII, enable RGMII TXC clock */
-	clrsetbits_le32(&gpr->gpr[1],
-			IOMUXC_GPR_GPR1_GPR_ENET_QOS_INTF_SEL_MASK, BIT(16));
-	setbits_le32(&gpr->gpr[1], BIT(19) | BIT(21));
-
-	return set_clk_eqos(ENET_125MHZ);
-}
-
 int board_init(void)
 {
-	if (CONFIG_IS_ENABLED(DWC_ETH_QOS)) {
-		(void)setup_eqos();
-	}
+	/*
+	 * EQOS (RGMII) GPR and clock setup is done by the i.MX8MP SoC code
+	 * (imx8mp_eqos_interface_init) when CONFIG_DWC_ETH_QOS is enabled.
+	 */
 	return 0;
+}
+
+/* U-Boot mmc device number -> Linux mmcblk number (identical on this board) */
+int mmc_map_to_kernel_blk(int dev_no)
+{
+	return dev_no;
 }
 
 int board_late_init(void)
