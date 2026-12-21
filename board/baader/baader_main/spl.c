@@ -8,6 +8,7 @@
 #include <log.h>
 #include <spl.h>
 #include <asm/global_data.h>
+#include <asm/sections.h>
 #include <asm/arch/clock.h>
 #include <asm/arch/imx8mp_pins.h>
 #include <asm/arch/sys_proto.h>
@@ -119,10 +120,16 @@ int board_fit_config_name_match(const char *name)
 }
 #endif
 
-/* Do not use BSS area in this phase */
 void board_init_f(ulong dummy)
 {
 	int ret;
+
+	/*
+	 * Clear the BSS before anything else: the NXP SoC code called from
+	 * arch_cpu_init() already uses BSS variables, while crt0 clears the
+	 * BSS only after board_init_f() has returned.
+	 */
+	memset(__bss_start, 0, __bss_end - __bss_start);
 
 	debug("%s\n", __func__);
 
