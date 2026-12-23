@@ -1,0 +1,20 @@
+if TARGET_BAADER_MAIN
+
+config SYS_BOARD
+	default "baader_main"
+
+config SYS_VENDOR
+	default "baader"
+
+config SYS_CONFIG_NAME
+	default "baader_main"
+
+config IMX_CONFIG
+	default "board/baader/baader_main/imximage-8mp-lpddr4.cfg"
+
+config IMX8MP_GP5_LOCK_UPDATE
+	bool "Enable burn GP5_LOCK fuse at boot"
+	help
+	  Select to check the GP5_LOCK fuse and burn it to WP+OP
+
+endif

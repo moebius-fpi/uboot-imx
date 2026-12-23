@@ -431,6 +431,22 @@ config TARGET_IMX8MP_NAVQP
 	select ARCH_MISC_INIT
 	imply OF_UPSTREAM
 
+config TARGET_BAADER_MAIN
+	bool "imx8mp LPDDR4 Baader main board (BWB710)"
+	select IMX8MP
+	select SUPPORT_SPL
+	select IMX8M_LPDDR4
+	select FSL_CAAM
+	select FSL_BLOB
+	select ARCH_MISC_INIT
+	select SPL_CRYPTO if SPL
+	select CMD_REMOTEPROC
+	select REMOTEPROC_IMX
+	select REGMAP
+	select SYSCON
+	imply BOOTSTD_FULL
+	imply BOOTSTD_BOOTCOMMAND
+
 config TARGET_IMX8MP_VENICE
 	bool "Support Gateworks Venice iMX8M Plus module"
 	select IMX8MP
@@ -598,6 +614,7 @@ source "board/nxp/imx8mm_ab2/Kconfig"
 source "board/nxp/imx8mm_evk/Kconfig"
 source "board/nxp/imx8mn_evk/Kconfig"
 source "board/nxp/imx8mp_evk/Kconfig"
+source "board/baader/baader_main/Kconfig"
 source "board/nxp/imx8mp_frdm/Kconfig"
 source "board/gateworks/venice/Kconfig"
 source "board/google/imx8mq_phanbell/Kconfig"

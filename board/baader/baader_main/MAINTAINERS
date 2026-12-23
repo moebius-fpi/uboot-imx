@@ -1,0 +1,8 @@
+BAADER MAIN BOARD (BWB710)
+M:	Volker Moebius <volker.moebius@baader.com>
+S:	Maintained
+F:	board/baader/baader_main/
+F:	include/configs/baader_main.h
+F:	configs/baader_main_defconfig
+F:	arch/arm/dts/baader-main.dts
+F:	arch/arm/dts/baader-main-u-boot.dtsi
