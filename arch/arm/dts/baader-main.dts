@@ -16,6 +16,13 @@
 		stdout-path = &uart2;
 	};
 
+	emmc_pwrseq: emmc-pwrseq {
+		compatible = "mmc-pwrseq-emmc";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_emmc_pwrseq>;
+		reset-gpios = <&gpio3 16 GPIO_ACTIVE_LOW>;
+	};
+
 	gpio-leds {
 		compatible = "gpio-leds";
 		pinctrl-names = "default";
@@ -194,7 +201,7 @@
 				nxp,dvs-standby-voltage = <850000>;
 			};
 
-			BUCK4 {
+			vcc_3v3: BUCK4 {
 				regulator-name = "BUCK4";
 				regulator-min-microvolt = <3000000>;
 				regulator-max-microvolt = <3600000>;
@@ -202,7 +209,7 @@
 				regulator-always-on;
 			};
 
-			reg_buck5: BUCK5 {
+			vcc_1v8: BUCK5 {
 				regulator-name = "BUCK5";
 				regulator-min-microvolt = <1650000>;
 				regulator-max-microvolt = <1950000>;
@@ -264,8 +271,13 @@
 	pinctrl-0 = <&pinctrl_usdhc3>;
 	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
+	vqmmc-supply = <&vcc_1v8>;
+	vmmc-supply = <&vcc_3v3>;
+	mmc-pwrseq = <&emmc_pwrseq>;
 	bus-width = <8>;
 	non-removable;
+	no-sd;
+	no-sdio;
 	status = "okay";
 };
 
@@ -295,6 +307,12 @@
 			MX8MP_IOMUXC_ENET_TX_CTL__ENET_QOS_RGMII_TX_CTL			0x16
 			MX8MP_IOMUXC_ENET_TXC__CCM_ENET_QOS_CLOCK_GENERATE_TX_CLK	0x16
 			MX8MP_IOMUXC_SAI2_RXC__GPIO4_IO22				0x10
+		>;
+	};
+
+	pinctrl_emmc_pwrseq: emmcpwrseqgrp {
+		fsl,pins = <
+			MX8MP_IOMUXC_NAND_READY_B__GPIO3_IO16	0x140
 		>;
 	};
 
