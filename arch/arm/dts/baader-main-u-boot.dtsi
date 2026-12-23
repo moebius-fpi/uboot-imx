@@ -5,8 +5,6 @@
 #include "imx8mp-u-boot.dtsi"
 
 / {
-	model = "NXP i.MX8MPlus LPDDR4 EVK board";
-
 	wdt-reboot {
 		compatible = "wdt-reboot";
 		wdt = <&wdog1>;

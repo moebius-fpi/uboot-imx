@@ -9,7 +9,7 @@
 #include "arm64/freescale/imx8mp.dtsi"
 
 / {
-	model = "NXP i.MX8MPlus EVK board";
+	model = "NXP i.MX8MPlus Baader Main Board";
 	compatible = "fsl,imx8mp-evk", "fsl,imx8mp";
 
 	chosen {
@@ -18,8 +18,7 @@
 
 	memory@40000000 {
 		device_type = "memory";
-		reg = <0x0 0x40000000 0 0xc0000000>,
-		      <0x1 0x00000000 0 0xc0000000>;
+		reg = <0x0 0x40000000 0 0x80000000>;
 	};
 };
 
@@ -284,8 +283,8 @@
 
 	pinctrl_uart2: uart2grp {
 		fsl,pins = <
-			MX8MP_IOMUXC_UART2_RXD__UART2_DCE_RX	0x140
-			MX8MP_IOMUXC_UART2_TXD__UART2_DCE_TX	0x140
+			MX8MP_IOMUXC_SAI3_TXFS__UART2_DCE_RX	0x140
+			MX8MP_IOMUXC_SAI3_TXC__UART2_DCE_TX	0x140
 		>;
 	};
 
